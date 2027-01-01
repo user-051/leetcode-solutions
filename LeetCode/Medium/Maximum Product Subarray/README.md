@@ -7,8 +7,34 @@
 | **Language** | java |
 | **Solved On** | January 1, 2027 |
 | **Link** | [View Problem](https://leetcode.com/problems/maximum-product-subarray/) |
-| **Runtime** | 281 ms |
-| **Memory** | 47.1 MB |
+| **Runtime** | 2 ms |
+| **Memory** | 47.5 MB |
+
+## Approach
+
+1. Category
+Select:
+- Dynamic Programming
+- Arrays & Hashing
+**Approach: Prefix & Suffix Product**
+
+1. Initialize `pre = 1` and `suff = 1` to calculate prefix and suffix products.
+2. Initialize `ans = Integer.MIN_VALUE`.
+3. Traverse the array from both directions simultaneously:
+   - Multiply `pre` by the current element from the left.
+   - Multiply `suff` by the current element from the right.
+4. If either product becomes 0, reset it to 1 to start a new subarray.
+5. Update the answer using the maximum of `ans`, `pre`, and `suff`.
+6. Return `ans`.
+
+**Key Concept:**
+Negative numbers can turn a minimum product into a maximum product. By calculating products from both directions, we handle negative numbers and zeros without separately maintaining maximum and minimum products.
+
+**Complexity:**
+- Time Complexity: O(n)
+- Space Complexity: O(1)
+
+**Algorithm:** Prefix & Suffix Product Approach
 
 ## Problem Description
 
